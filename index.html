@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dongcheng Yu | Bioinformatics, Biostatistics & Reproducible Omics Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF9F6;
+    --surface: #FFFFFF;
+    --surface-alt: #F3F1EB;
+    --ink: #111827;
+    --ink-muted: #4B5563;
+    --ink-soft: #6B7280;
+    --indigo: #1B365D;
+    --indigo-soft: #EBF1F8;
+    --emerald: #0F766E;
+    --emerald-soft: #E6F4F1;
+    --amber: #B45309;
+    --border: #E5E2D9;
+    --border-strong: #CFCBC0;
+    --radius: 10px;
+    --serif: 'Instrument Serif', 'Noto Serif JP', Georgia, serif;
+    --sans: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle top archival stripe */
+  .top-stripe {
+    height: 3px;
+    background: linear-gradient(90deg, var(--indigo) 0%, var(--emerald) 55%, var(--indigo) 100%);
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* Header / Nav */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 249, 246, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-name {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+  .brand-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--emerald);
+    background: var(--emerald-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .nav-links a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: var(--indigo); }
+
+  .lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    padding: 2px;
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--sans);
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .lang-btn.active {
+    background: var(--indigo);
+    color: #fff;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 72px 0 56px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--emerald);
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(38px, 5vw, 56px);
+    line-height: 1.08;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  html[lang="ja"] h1 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.8vw, 44px);
+    line-height: 1.28;
+    font-weight: 700;
+  }
+  .hero-lead {
+    font-size: 16.5px;
+    color: var(--ink-muted);
+    max-width: 600px;
+    margin-bottom: 28px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .btn-primary {
+    background: var(--indigo);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #132847; }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--border-strong);
+  }
+  .btn-secondary:hover { border-color: var(--indigo); color: var(--indigo); }
+
+  .cred-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .cred-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--border-strong);
+    padding-bottom: 1px;
+  }
+  .cred-links a:hover { color: var(--indigo); border-color: var(--indigo); }
+
+  /* Dossier card on right of hero */
+  .dossier-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(17, 24, 39, 0.04);
+  }
+  .dossier-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .dossier-title {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+  .status-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--emerald);
+    background: var(--emerald-soft);
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .kpi-num {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--indigo);
+    line-height: 1.2;
+  }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 3px;
+  }
+  .meta-list {
+    list-style: none;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .meta-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-top: 1px dashed var(--border);
+  }
+  .meta-list .k { color: var(--ink-soft); font-family: var(--mono); font-size: 12px; }
+  .meta-list .v { text-align: right; font-weight: 500; color: var(--ink); }
+
+  /* Sections */
+  section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .sec-kicker {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--indigo);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.5vw, 38px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  html[lang="ja"] h2 {
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 700;
+  }
+  .sec-sub {
+    color: var(--ink-muted);
+    max-width: 480px;
+    font-size: 14.5px;
+  }
+
+  /* Packages */
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .pkg-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .pkg-card:hover { border-color: var(--indigo); transform: translateY(-2px); }
+  .pkg-card.featured {
+    border: 1.5px solid var(--indigo);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFD 100%);
+  }
+  .pkg-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--indigo);
+    background: var(--indigo-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    align-self: flex-start;
+    margin-bottom: 14px;
+  }
+  .pkg-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+  .pkg-price {
+    font-family: var(--mono);
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--indigo);
+    margin: 10px 0 4px;
+  }
+  .pkg-turnaround {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+  }
+  .pkg-desc {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+  }
+  .pkg-list {
+    list-style: none;
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 22px;
+    flex: 1;
+  }
+  .pkg-list li {
+    padding: 5px 0 5px 18px;
+    position: relative;
+  }
+  .pkg-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--emerald);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .advisory-bar {
+    margin-top: 20px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* OmicStat Interactive Module Explorer */
+  .lock-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .lock-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .lock-box .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--emerald);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .lock-box h4 { font-size: 14px; margin-bottom: 4px; }
+  .lock-box p { font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .filter-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-muted);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--indigo);
+    color: #fff;
+    border-color: var(--indigo);
+  }
+  .mod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  .mod-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .mod-chip code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--indigo);
+  }
+  .mod-chip span {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+  }
+
+  /* Case studies */
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .case-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .case-meta {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--emerald);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .case-card h3 { font-size: 17px; margin-bottom: 8px; line-height: 1.35; }
+  .case-card p { font-size: 13.5px; color: var(--ink-muted); margin-bottom: 12px; }
+  .case-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .case-tags span {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--surface-alt);
+    color: var(--ink-muted);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  /* Interactive Scope Estimator */
+  .estimator {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 28px;
+  }
+  .check-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0 20px;
+  }
+  .scope-opt {
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    background: var(--bg);
+    transition: all 0.15s;
+  }
+  .scope-opt:has(input:checked) {
+    border-color: var(--indigo);
+    background: var(--indigo-soft);
+  }
+  .scope-opt input { margin-top: 3px; accent-color: var(--indigo); }
+  .brief-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .est-range {
+    font-family: var(--mono);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--indigo);
+  }
+  textarea.brief-preview {
+    width: 100%;
+    min-height: 145px;
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    resize: vertical;
+  }
+
+  footer {
+    padding: 36px 0 48px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid, .pkg-grid, .lock-strip, .case-grid, .estimator { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="top-stripe"></div>
+
+<header>
+  <div class="container nav-inner">
+    <a class="brand" href="#">
+      <span class="brand-name" data-en="Dongcheng Yu" data-ja="于 東成 (Dongcheng Yu)">Dongcheng Yu</span>
+      <span class="brand-tag">MD · Osaka U PhD</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services" data-en="Services" data-ja="サービス・料金">Services</a>
+      <a href="#omicstat" data-en="omicstat (54 Modules)" data-ja="omicstat（54モジュール）">omicstat (54 Modules)</a>
+      <a href="#cases" data-en="Case Studies" data-ja="実績・公開事例">Case Studies</a>
+      <a href="#estimate" data-en="Scope & Quote" data-ja="見積り・相談">Scope & Quote</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-ja" onclick="setLang('ja')">日本語</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow" data-en="Available for Fixed-Scope & Advisory Projects · JST (GMT+9)" data-ja="スポット解析・アドバイザリー受付中｜日本時間（JST）対応">Available for Fixed-Scope & Advisory Projects · JST (GMT+9)</div>
+        <h1 data-en="Evidence-Anchored Bioinformatics & Clinical Biostatistics." data-ja="再現性と医学的妥当性にこだわる、オミクス解析・生物統計コンサルティング。">Evidence-Anchored Bioinformatics & Clinical Biostatistics.</h1>
+        <p class="hero-lead" data-en="Clinically trained (Bachelor of Medicine) PhD researcher at Osaka University (CoMIT). I deliver publication-ready bulk/single-cell RNA-seq, proteomics, and large-cohort clinical epidemiology analyses—backed by 54 locked, SHA-256 verified R/Python modules with zero silent statistical drift." data-ja="臨床医学学士・大阪大学医学系研究科（CoMIT）博士課程在籍。バルク／シングルセルRNA-seq、プロテオミクス、大規模臨床疫学・生物統計まで、54のバージョン固定済みR/Python解析モジュール（omicstat）と厳格なQCゲートにより、論文投稿・査読対応レベルの結果と完全な再現性ログを提供します。">
+          Clinically trained (Bachelor of Medicine) PhD researcher at Osaka University (CoMIT). I deliver publication-ready bulk/single-cell RNA-seq, proteomics, and large-cohort clinical epidemiology analyses—backed by 54 locked, SHA-256 verified R/Python modules with zero silent statistical drift.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#estimate" data-en="Scope a Project ($500–$3,000)" data-ja="案件の概算・相談を作る">Scope a Project ($500–$3,000)</a>
+          <a class="btn btn-secondary" href="https://github.com/TOTO-git-q/omicstat" target="_blank" rel="noopener" data-en="Inspect omicstat on GitHub ↗" data-ja="GitHub で omicstat を見る ↗">Inspect omicstat on GitHub ↗</a>
+        </div>
+        <div class="cred-links">
+          <a href="mailto:toto.y.o.hello@gmail.com">toto.y.o.hello@gmail.com</a>
+          <a href="https://openlabs.bio.xyz/lab/b808beed-503d-4ba9-bb6b-73dee564ab60" target="_blank" rel="noopener">OpenLabs: OmicStat Evidence Lab</a>
+          <a href="https://www.linkedin.com/in/yu-dongcheng" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://orcid.org/0009-0007-7033-8524" target="_blank" rel="noopener">ORCID 0009-0007-7033-8524</a>
+        </div>
+      </div>
+
+      <aside class="dossier-card">
+        <div class="dossier-header">
+          <span class="dossier-title" data-en="Verified Technical Dossier" data-ja="技術プロファイル">Verified Technical Dossier</span>
+          <span class="status-pill" data-en="EN / JA / ZH" data-ja="日・英・中 三言語対応">EN / JA / ZH</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-num">54+3</div>
+            <div class="kpi-label" data-en="Locked omicstat modules" data-ja="ロック済み解析モジュール">Locked omicstat modules</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-num">1.06M</div>
+            <div class="kpi-label" data-en="MIMIC-IV assessments modeled" data-ja="MIMIC-IV 解析レコード数">MIMIC-IV assessments modeled</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-num">469k</div>
+            <div class="kpi-label" data-en="Health-screening cohort N" data-ja="健診コホート解析規模">Health-screening cohort N</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-num">30+</div>
+            <div class="kpi-label" data-en="Publication R stat modules" data-ja="論文用R統計モジュール">Publication R stat modules</div>
+          </div>
+        </div>
+        <ul class="meta-list">
+          <li><span class="k" data-en="DEGREE" data-ja="学位・所属">DEGREE</span><span class="v" data-en="PhD Student, Osaka Univ. (CoMIT) · BMed" data-ja="大阪大学 医学系研究科 博士課程 / 臨床医学学士">PhD Student, Osaka Univ. (CoMIT) · BMed</span></li>
+          <li><span class="k" data-en="WET LAB" data-ja="実験領域">WET LAB</span><span class="v" data-en="mRNA-LNP Vaccines · Tumor Immunology" data-ja="腫瘍免疫・mRNA-LNPワクチン">mRNA-LNP Vaccines · Tumor Immunology</span></li>
+          <li><span class="k" data-en="STACK" data-ja="技術基盤">STACK</span><span class="v">R · Python · DuckDB · Docker · MCP</span></li>
+          <li><span class="k" data-en="CREDENTIAL" data-ja="認証">CREDENTIAL</span><span class="v" data-en="PhysioNet MIMIC-IV (CITI Certified)" data-ja="PhysioNet MIMIC-IV 認証済 (CITI)">PhysioNet MIMIC-IV (CITI Certified)</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-en="Fixed-Scope Engagements" data-ja="パッケージプラン（明朗見積り）">Fixed-Scope Engagements</div>
+          <h2 data-en="Built for PIs, Clinicians, & Biotech Teams." data-ja="研究室・臨床医・バイオテック向けの実戦プラン">Built for PIs, Clinicians, & Biotech Teams.</h2>
+        </div>
+        <p class="sec-sub" data-en="Every engagement ships with reproducible scripts, locked environment provenance, publication-grade vector figures (Nature/Cell/JAMA presets), and journal-ready Methods & Results drafts." data-ja="すべての案件で、再現可能な解析コード・環境ハッシュ・投稿規定準拠のベクター図（Nature/Cell等）・Methods/Results下書き一式を納品します。">
+          Every engagement ships with reproducible scripts, locked environment provenance, publication-grade vector figures (Nature/Cell/JAMA presets), and journal-ready Methods & Results drafts.
+        </p>
+      </div>
+
+      <div class="pkg-grid">
+        <article class="pkg-card">
+          <span class="pkg-badge" data-en="TIER 01 · FAST RESCUE" data-ja="プラン 01｜査読対応・監査">TIER 01 · FAST RESCUE</span>
+          <h3 data-en="Statistical Audit & Reviewer Revision Rescue" data-ja="統計監査・査読コメント修正レスキュー">Statistical Audit & Reviewer Revision Rescue</h3>
+          <div class="pkg-price" data-en="$500 – $900" data-ja="¥75,000 – ¥135,000">$500 – $900</div>
+          <div class="pkg-turnaround" data-en="Turnaround: 3 – 5 business days" data-ja="納期目安：3〜5営業日">Turnaround: 3 – 5 business days</div>
+          <p class="pkg-desc" data-en="Ideal when peer reviewers challenge your differential expression, multiple testing, batch correction, or regression adjustment." data-ja="査読者から多重検定・バッチ補正・擬似バルク処理・交絡調整などを指摘された際の迅速な再解析・回答作成に。">
+            Ideal when peer reviewers challenge your differential expression, multiple testing, batch correction, or regression adjustment.
+          </p>
+          <ul class="pkg-list">
+            <li data-en="Full audit of existing R/Python scripts & p-value / FDR reporting" data-ja="既存R/Pythonコードおよびp値・FDR算出ロジックの全面監査">Full audit of existing R/Python scripts & p-value / FDR reporting</li>
+            <li data-en="Fix batch-leakage, pseudoreplication, or background-universe bugs" data-ja="バッチ補正リーク・細胞単位の擬似反復・背景遺伝子設定ミスを修正">Fix batch-leakage, pseudoreplication, or background-universe bugs</li>
+            <li data-en="Regenerate publication SVG/PDF figures + point-by-point rebuttal draft" data-ja="投稿品質のSVG/PDF図の再作成＋査読回答書（Rebuttal）下書き">Regenerate publication SVG/PDF figures + point-by-point rebuttal draft</li>
+          </ul>
+          <a class="btn btn-secondary" href="#estimate" data-en="Select This Tier" data-ja="このプランで相談する">Select This Tier</a>
+        </article>
+
+        <article class="pkg-card featured">
+          <span class="pkg-badge" data-en="TIER 02 · MOST POPULAR" data-ja="プラン 02｜一番人気">TIER 02 · MOST POPULAR</span>
+          <h3 data-en="End-to-End Bulk / scRNA-seq / Proteomics Pipeline" data-ja="バルク / scRNA-seq / プロテオミクス一貫解析">End-to-End Bulk / scRNA-seq / Proteomics Pipeline</h3>
+          <div class="pkg-price" data-en="$1,200 – $2,200" data-ja="¥180,000 – ¥330,000">$1,200 – $2,200</div>
+          <div class="pkg-turnaround" data-en="Turnaround: 5 – 10 business days" data-ja="納期目安：5〜10営業日">Turnaround: 5 – 10 business days</div>
+          <p class="pkg-desc" data-en="Complete discovery-to-figure omics workflow executed on locked omicstat modules with full StudyContract provenance." data-ja="生カウント／定量表からQC・発現変動・パスウェイ・細胞間相互作用・論文図まで、ロック済みomicstat環境で一貫納品。">
+            Complete discovery-to-figure omics workflow executed on locked omicstat modules with full StudyContract provenance.
+          </p>
+          <ul class="pkg-list">
+            <li data-en="Bulk (DESeq2/edgeR/limma-voom) or scRNA-seq (Seurat/scanpy/scVI + muscat pseudobulk)" data-ja="Bulk（DESeq2/edgeR/limma）またはscRNA-seq（Seurat/scanpy/scVI＋muscat擬似バルク）">Bulk (DESeq2/edgeR/limma-voom) or scRNA-seq (Seurat/scanpy/scVI + muscat pseudobulk)</li>
+            <li data-en="ORA / GSEA / GSVA, CellChat, Monocle 3, WGCNA, or MSstats proteomics" data-ja="ORA/GSEA/GSVA、CellChat、Monocle 3、WGCNA、MSstatsプロテオミクス対応">ORA / GSEA / GSVA, CellChat, Monocle 3, WGCNA, or MSstats proteomics</li>
+            <li data-en="Colorblind-checked multi-panel figures + Methods/Results draft + replayable spec" data-ja="色覚バリアフリー検証済みマルチパネル図＋Methods/Results草稿＋完全再現スクリプト">Colorblind-checked multi-panel figures + Methods/Results draft + replayable spec</li>
+          </ul>
+          <a class="btn btn-primary" href="#estimate" data-en="Scope an Omics Project" data-ja="オミクス解析を相談する">Scope an Omics Project</a>
+        </article>
+
+        <article class="pkg-card">
+          <span class="pkg-badge" data-en="TIER 03 · CLINICAL & COHORT" data-ja="プラン 03｜臨床疫学・大規模コホート">TIER 03 · CLINICAL & COHORT</span>
+          <h3 data-en="Clinical Epidemiology & Large-Cohort Modeling" data-ja="臨床疫学・大規模コホート統計モデリング">Clinical Epidemiology & Large-Cohort Modeling</h3>
+          <div class="pkg-price" data-en="$1,800 – $3,000" data-ja="¥270,000 – ¥450,000">$1,800 – $3,000</div>
+          <div class="pkg-turnaround" data-en="Turnaround: 7 – 14 business days" data-ja="納期目安：7〜14営業日">Turnaround: 7 – 14 business days</div>
+          <p class="pkg-desc" data-en="Designed for EHR/ICU cohorts (MIMIC-IV, NHANES, clinical registries) and multi-center observational studies." data-ja="MIMIC-IV・NHANES・電子カルテ／健診コホートなど大規模観察研究のコホート抽出から論文テーブル・感度解析まで。">
+            Designed for EHR/ICU cohorts (MIMIC-IV, NHANES, clinical registries) and multi-center observational studies.
+          </p>
+          <ul class="pkg-list">
+            <li data-en="SQL/DuckDB cohort extraction + STROBE flow & baseline Table 1" data-ja="SQL/DuckDBコホート抽出＋STROBEフロー・ベースラインTable 1自動生成">SQL/DuckDB cohort extraction + STROBE flow & baseline Table 1</li>
+            <li data-en="Stepwise Cox/Logistic/LMM, restricted cubic splines, mediation, propensity scores" data-ja="段階調整Cox/ロジスティック/混合効果モデル、RCS、媒介分析、傾向スコア">Stepwise Cox/Logistic/LMM, restricted cubic splines, mediation, propensity scores</li>
+            <li data-en="Subgroup/interaction forest plots, rater agreement (ICC/kappa), sensitivity suite" data-ja="サブグループ・交互作用フォレストプロット、検者間一致度（ICC/κ）、感度分析">Subgroup/interaction forest plots, rater agreement (ICC/kappa), sensitivity suite</li>
+          </ul>
+          <a class="btn btn-secondary" href="#estimate" data-en="Scope a Clinical Study" data-ja="臨床統計案件を相談する">Scope a Clinical Study</a>
+        </article>
+      </div>
+
+      <div class="advisory-bar">
+        <div>
+          <strong data-en="Hourly Advisory & AI Scientific Code Review:" data-ja="時間制アドバイザリー・AI生成解析コード監査：">Hourly Advisory & AI Scientific Code Review:</strong>
+          <span style="color:var(--ink-muted)" data-en=" $60 – $100/hr for Biotech teams, AI4Science labs, or ongoing study design & LLM output verification." data-ja=" ¥9,000 – ¥15,000 / 時間（$60–$100/hr）｜研究デザイン相談・AI生成コードや統計出力の科学監査にも対応。"> $60 – $100/hr for Biotech teams, AI4Science labs, or ongoing study design & LLM output verification.</span>
+        </div>
+        <a class="btn btn-secondary" href="mailto:toto.y.o.hello@gmail.com?subject=Advisory%20Inquiry%20-%20Bioinformatics%20%2F%20Biostatistics" data-en="Email Directly →" data-ja="メールで直接相談 →">Email Directly →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OMICSTAT EXPLORER -->
+  <section id="omicstat">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-en="Open-Source Reproducibility Engine" data-ja="オープンソース再現性基盤">Open-Source Reproducibility Engine</div>
+          <h2 data-en="Why Clients Trust omicstat Over Ad-Hoc Scripts." data-ja="なぜ「場当たりスクリプト」より omicstat が信頼されるのか">Why Clients Trust omicstat Over Ad-Hoc Scripts.</h2>
+        </div>
+        <p class="sec-sub" data-en="54 analysis + 3 display modules behind one FastMCP server. Same input, same choices, byte-identical outputs on any machine." data-ja="54の解析モジュール＋3の表示モジュールを単一MCPサーバーに統合。同一入力・同一設定で、どの環境でもビット単位の再現性を保証。">
+          54 analysis + 3 display modules behind one FastMCP server. Same input, same choices, byte-identical outputs on any machine.
+        </p>
+      </div>
+
+      <div class="lock-strip">
+        <div class="lock-box">
+          <div class="tag">LOCK 01 · CONTAINER</div>
+          <h4 data-en="Pinned Digests" data-ja="コンテナ完全固定">Pinned Digests</h4>
+          <p data-en="R 4.6.1 / Bioc 3.23 (588 pinned pkgs) & scanpy 1.12 / scvi 1.5 with single-threaded BLAS." data-ja="R 4.6.1 / Bioc 3.23（588パッケージ固定）および scanpy 1.12 / scvi 1.5 をダイジェスト固定。">R 4.6.1 / Bioc 3.23 (588 pinned pkgs) & scanpy 1.12 / scvi 1.5 with single-threaded BLAS.</p>
+        </div>
+        <div class="lock-box">
+          <div class="tag">LOCK 02 · CALLS REGISTRY</div>
+          <h4 data-en="Zero Undeclared Drift" data-ja="未登録呼び出し拒否">Zero Undeclared Drift</h4>
+          <p data-en="Static AST check blocks undeclared package calls and hidden default-argument drift." data-ja="静的解析により未宣言の関数呼び出しや暗黙のデフォルト引数ドリフトを機械的に遮断。">Static AST check blocks undeclared package calls and hidden default-argument drift.</p>
+        </div>
+        <div class="lock-box">
+          <div class="tag">LOCK 03 · GOLDEN HASH</div>
+          <h4 data-en="Vignette-Anchored" data-ja="公式ビネット数値照合">Vignette-Anchored</h4>
+          <p data-en="Every module asserts exact numbers from official package vignettes with SHA-256 golden manifests." data-ja="DESeq2 pasilla や muscat Kang18 等、公式ビネット印刷値とSHA-256ゴールデン基準で検証。">Every module asserts exact numbers from official package vignettes with SHA-256 golden manifests.</p>
+        </div>
+        <div class="lock-box">
+          <div class="tag">LOCK 04 · LINEAGE</div>
+          <h4 data-en="StudyContract Guard" data-ja="StudyContract 系統保護">StudyContract Guard</h4>
+          <p data-en="Mechanically blocks batch-corrected matrices from entering DE tests and enforces sample-level pseudobulk." data-ja="バッチ補正済み行列のDE投入や細胞単位の誤った反復検定をパイプラインレベルで防止。">Mechanically blocks batch-corrected matrices from entering DE tests and enforces sample-level pseudobulk.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="mod-filters">
+        <button class="filter-btn active" data-cat="all" data-en="All (57)" data-ja="すべて (57)">All (57)</button>
+        <button class="filter-btn" data-cat="bulk" data-en="Bulk DE (8)" data-ja="バルク発現変動 (8)">Bulk DE (8)</button>
+        <button class="filter-btn" data-cat="enrich" data-en="Enrichment (6)" data-ja="パスウェイ解析 (6)">Enrichment (6)</button>
+        <button class="filter-btn" data-cat="sc" data-en="Single-Cell (24)" data-ja="シングルセル (24)">Single-Cell (24)</button>
+        <button class="filter-btn" data-cat="net" data-en="Network / Immune (3)" data-ja="ネットワーク・免疫 (3)">Network / Immune (3)</button>
+        <button class="filter-btn" data-cat="lab" data-en="Lab & Clinical Stats (16)" data-ja="実験・臨床統計 (16)">Lab & Clinical Stats (16)</button>
+      </div>
+      <div class="mod-grid" id="mod-grid"></div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section id="cases">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-en="Selected Public & Open-Source Work" data-ja="公開実績・代表プロジェクト">Selected Public & Open-Source Work</div>
+          <h2 data-en="Proven Across Omics, ICU Cohorts, & Wet-Lab Tools." data-ja="オミクス・ICU大規模疫学・実験定量ソフトまで">Proven Across Omics, ICU Cohorts, & Wet-Lab Tools.</h2>
+        </div>
+      </div>
+
+      <div class="case-grid">
+        <article class="case-card">
+          <div class="case-meta" data-en="OPEN-SOURCE INFRASTRUCTURE · 2026" data-ja="オープンソース基盤｜2026">OPEN-SOURCE INFRASTRUCTURE · 2026</div>
+          <h3>omicstat — Locked Omics MCP Suite</h3>
+          <p data-en="Engineered 54 locked analysis modules + 3 scverse display modules, 31 publication-grade ggplot2/patchwork figure templates (150/150 golden tests passing, colorblind-verified via Machado 2009 / CIEDE2000), and a 6-tool stdio FastMCP server." data-ja="54のロック済み解析モジュール＋3の表示モジュール、31種の投稿用ggplot2作図テンプレート（色覚多様性CIEDE2000自動チェック付き、ゴールデンテスト150/150合格）、6ツールのFastMCPサーバーを設計・公開。">
+            Engineered 54 locked analysis modules + 3 scverse display modules, 31 publication-grade ggplot2/patchwork figure templates (150/150 golden tests passing, colorblind-verified via Machado 2009 / CIEDE2000), and a 6-tool stdio FastMCP server.
+          </p>
+          <div class="case-tags"><span>R 4.6 / Bioc 3.23</span><span>Python / scverse</span><span>FastMCP</span><span>Docker</span></div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-meta" data-en="CROSS-OMICS AUDIT · BIO OPENLABS" data-ja="クロスオミクス監査｜Bio OpenLabs">CROSS-OMICS AUDIT · BIO OPENLABS</div>
+          <h3 data-en="GPVI Proteomics vs. Single-Cell RNA-seq Specificity" data-ja="GPVI プロテオミクス vs. scRNA-seq 組織特異性監査">GPVI Proteomics vs. Single-Cell RNA-seq Specificity</h3>
+          <p data-en="Integrated Human Proteome Map mass spectrometry with public scRNA-seq atlases under Human Protein Atlas rules. Reconciled platelet-enriched protein vs. platelet-enhanced RNA (3.8-fold) via platelet RNA floor and detection-rate modeling." data-ja="Human Proteome Mapの質量分析データと公開scRNA-seqアトラスをHPA基準で統合評価。タンパク質レベルの血小板濃縮とRNAレベル（3.8倍）の乖離を、血小板RNA量と検出率の観点から定量的に説明。">
+            Integrated Human Proteome Map mass spectrometry with public scRNA-seq atlases under Human Protein Atlas rules. Reconciled platelet-enriched protein vs. platelet-enhanced RNA (3.8-fold) via platelet RNA floor and detection-rate modeling.
+          </p>
+          <div class="case-tags"><span>Proteomics</span><span>scRNA-seq</span><span>HPA Criteria</span><span>OpenLabs</span></div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-meta" data-en="CLINICAL EPIDEMIOLOGY · MIMIC-IV" data-ja="臨床疫学｜MIMIC-IV 大規模ICUデータ">CLINICAL EPIDEMIOLOGY · MIMIC-IV</div>
+          <h3 data-en="Nurse Rater-Variance Decomposition (1.06M ICU Assessments)" data-ja="看護師評価者分散分解（106万件のICU Braden評価）">Nurse Rater-Variance Decomposition (1.06M ICU Assessments)</h3>
+          <p data-en="Built reproducible ICU cohorts from raw MIMIC-IV tables (1.06 million Braden pressure-injury assessments across 1,928 nurses) using mixed-effects variance decomposition and within-stay longitudinal contrasts." data-ja="MIMIC-IV原テーブルから1,928名の看護師による106万件の褥瘡リスク評価コホートを構築し、混合効果モデルの分散分解と同一入室内比較により評価者起因のばらつきを定量化。">
+            Built reproducible ICU cohorts from raw MIMIC-IV tables (1.06 million Braden pressure-injury assessments across 1,928 nurses) using mixed-effects variance decomposition and within-stay longitudinal contrasts.
+          </p>
+          <div class="case-tags"><span>MIMIC-IV</span><span>DuckDB / SQL</span><span>lme4 LMM</span><span>Rater Agreement</span></div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-meta" data-en="COHORT & WET-LAB SOFTWARE" data-ja="大規模健診コホート・実験定量ソフト">COHORT & WET-LAB SOFTWARE</div>
+          <h3 data-en="469k Aging Cohort & Trilingual Lab Quantification Apps" data-ja="46.9万人健診コホート解析 & 三言語実験定量アプリ">469k Aging Cohort & Trilingual Lab Quantification Apps</h3>
+          <p data-en="Age- and sex-stratified modeling of body composition and facial skin aging in ~469,000 participants, plus desktop ELISpot whole-plate counter and Western-blot band quantification apps actively used in Osaka University wet-lab workflows." data-ja="約46.9万人規模の健診コホートにおける体組成・皮膚老化の年齢性別層別解析を実施。さらに大阪大学研究室で実稼働する日英中三言語のELISpot全プレート計測・WBバンド定量アプリを開発。">
+            Age- and sex-stratified modeling of body composition and facial skin aging in ~469,000 participants, plus desktop ELISpot whole-plate counter and Western-blot band quantification apps actively used in Osaka University wet-lab workflows.
+          </p>
+          <div class="case-tags"><span>469k Cohort</span><span>RCS / Regression</span><span>Electron</span><span>ELISpot / WB</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SCOPE & QUOTE BUILDER -->
+  <section id="estimate">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-en="Instant Scope Builder" data-ja="概算見積り・相談テンプレート生成">Instant Scope Builder</div>
+          <h2 data-en="Build a Project Brief in 30 Seconds." data-ja="30秒で案件ブリーフと概算を作成">Build a Project Brief in 30 Seconds.</h2>
+        </div>
+        <p class="sec-sub" data-en="Tick what you need below to get a transparent budget range and a ready-to-send inquiry email." data-ja="必要な項目にチェックを入れると、概算レンジとそのまま送れる相談メール文面が自動生成されます。">
+          Tick what you need below to get a transparent budget range and a ready-to-send inquiry email.
+        </p>
+      </div>
+
+      <div class="estimator">
+        <div>
+          <strong style="font-size:14px" data-en="1. Select analysis components" data-ja="1. 必要な解析・サポートを選択">1. Select analysis components</strong>
+          <div class="check-group" id="scope-checks">
+            <label class="scope-opt"><input type="checkbox" value="audit" data-min="500" data-max="900" checked> <span data-en="Statistical / Code Audit & Reviewer Revision" data-ja="統計コード監査・査読修正対応">Statistical / Code Audit & Reviewer Revision</span></label>
+            <label class="scope-opt"><input type="checkbox" value="bulk" data-min="700" data-max="1200"> <span data-en="Bulk RNA-seq (QC, DE, Batch, ORA/GSEA)" data-ja="Bulk RNA-seq（QC・DE・バッチ・パスウェイ）">Bulk RNA-seq (QC, DE, Batch, ORA/GSEA)</span></label>
+            <label class="scope-opt"><input type="checkbox" value="sc" data-min="1100" data-max="1900"> <span data-en="scRNA-seq (Seurat/scanpy, Pseudobulk, CellChat)" data-ja="scRNA-seq（統合・擬似バルク・CellChat）">scRNA-seq (Seurat/scanpy, Pseudobulk, CellChat)</span></label>
+            <label class="scope-opt"><input type="checkbox" value="prot" data-min="800" data-max="1400"> <span data-en="Proteomics / WGCNA / Immune Deconvolution" data-ja="プロテオミクス・WGCNA・免疫浸潤解析">Proteomics / WGCNA / Immune Deconvolution</span></label>
+            <label class="scope-opt"><input type="checkbox" value="clin" data-min="1000" data-max="1800"> <span data-en="Clinical Cohort / Regression / Cox / RCS / LMM" data-ja="臨床コホート・Cox/RCS/LMM・傾向スコア">Clinical Cohort / Regression / Cox / RCS / LMM</span></label>
+            <label class="scope-opt"><input type="checkbox" value="figs" data-min="350" data-max="650" checked> <span data-en="Journal-Ready Vector Figures + Methods Draft" data-ja="投稿品質ベクター図＋Methods/Results草稿">Journal-Ready Vector Figures + Methods Draft</span></label>
+          </div>
+          <p style="font-size:12.5px;color:var(--ink-soft)" data-en="Note: Only de-identified or public datasets are accepted; strict confidentiality maintained for all client work." data-ja="※ 匿名化済みまたは公開データのみ受託します。守秘義務（NDA）厳守、医療診断・治療助言は対象外です。">
+            Note: Only de-identified or public datasets are accepted; strict confidentiality maintained for all client work.
+          </p>
+        </div>
+
+        <div class="brief-box">
+          <div>
+            <div style="font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-bottom:4px" data-en="ESTIMATED FIXED-SCOPE RANGE" data-ja="概算レンジ（固定スコープ目安）">ESTIMATED FIXED-SCOPE RANGE</div>
+            <div class="est-range" id="est-range">$850 – $1,550</div>
+          </div>
+          <textarea class="brief-preview" id="brief-preview" readonly></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" type="button" onclick="copyBrief()" id="copy-btn" data-en="Copy Brief" data-ja="文面をコピー">Copy Brief</button>
+            <a class="btn btn-secondary" id="mailto-btn" href="mailto:toto.y.o.hello@gmail.com" data-en="Open in Email ↗" data-ja="メールソフトで開く ↗">Open in Email ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <strong>Dongcheng Yu (于東成)</strong> · Osaka, Japan (JST, GMT+9) ·
+      <span data-en="Independent Bioinformatics & Biostatistics Consulting (Public & De-Identified Research Data Only)" data-ja="独立バイオインフォマティクス・生物統計コンサルティング（公開・匿名化研究データ限定）">Independent Bioinformatics & Biostatistics Consulting (Public & De-Identified Research Data Only)</span>
+    </div>
+    <div>
+      <a href="https://github.com/TOTO-git-q/omicstat" target="_blank" rel="noopener" style="color:var(--indigo);text-decoration:none">GitHub</a> ·
+      <a href="https://openlabs.bio.xyz/lab/b808beed-503d-4ba9-bb6b-73dee564ab60" target="_blank" rel="noopener" style="color:var(--indigo);text-decoration:none">OpenLabs</a> ·
+      <a href="https://www.linkedin.com/in/yu-dongcheng" target="_blank" rel="noopener" style="color:var(--indigo);text-decoration:none">LinkedIn</a> ·
+      <a href="mailto:toto.y.o.hello@gmail.com" style="color:var(--indigo);text-decoration:none">toto.y.o.hello@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const MODULES = [
+  ['deseq2-qc','bulk','Bulk RNA-seq QC, PCA, dispersion'],
+  ['deseq2-wald','bulk','DESeq2 Wald differential expression'],
+  ['deseq2-lrt','bulk','DESeq2 likelihood-ratio multi-factor'],
+  ['edger-qlf','bulk','edgeR quasi-likelihood F-test'],
+  ['limma-voom','bulk','limma-voom mean-variance modeling'],
+  ['limma-array','bulk','Microarray / normalized matrix DE'],
+  ['limma-dupcor','bulk','Repeated-measures / blocked correlation'],
+  ['sva-batch','bulk','Surrogate variable & ComBat diagnostics'],
+  ['clusterprofiler-ora','enrich','Over-representation with explicit universe'],
+  ['clusterprofiler-gsea','enrich','Rank-based GSEA enrichment'],
+  ['clusterprofiler-compare','enrich','Multi-cluster pathway comparison'],
+  ['fgsea-prerank','enrich','Fast preranked GSEA'],
+  ['gsva-score','enrich','Sample-level pathway scoring'],
+  ['limma-camera','enrich','Inter-gene correlation-adjusted gene set test'],
+  ['seurat-qc','sc','Seurat QC, mito/doublet diagnostics'],
+  ['seurat-cluster','sc','Seurat normalization & graph clustering'],
+  ['seurat-integrate','sc','Seurat multi-batch integration (display)'],
+  ['seurat-markers','sc','Cluster marker discovery'],
+  ['seurat-modulescore','sc','Gene signature module scoring'],
+  ['scater-qc','sc','Bioconductor scater QC'],
+  ['scran-cluster','sc','scran deconvolution & clustering'],
+  ['batchelor-integrate','sc','FastMNN / batchelor integration'],
+  ['scran-markers','sc','scran pairwise marker ranking'],
+  ['aucell-score','sc','Single-cell regulon / gene-set AUC'],
+  ['scanpy-qc','sc','scverse Python QC lane'],
+  ['scanpy-cluster','sc','scverse Leiden clustering'],
+  ['scanpy-markers','sc','scverse rank_genes_groups'],
+  ['scvi-integrate','sc','scVI variational batch integration'],
+  ['scanvi-annotate','sc','scANVI semi-supervised label transfer'],
+  ['singler-annotate','sc','Reference-based SingleR annotation'],
+  ['muscat-pseudobulk','sc','Sample-level pseudobulk DE (no pseudoreplication)'],
+  ['speckle-propeller','sc','Cell-type composition proportion testing'],
+  ['monocle3-trajectory','sc','Pseudotime trajectory inference'],
+  ['slingshot-trajectory','sc','Slingshot lineage curves'],
+  ['cellchat-communication','sc','Ligand-receptor signaling inference'],
+  ['scanpy-annotate','sc','Display-only marker panel annotation'],
+  ['scanpy-purity','sc','Neighborhood purity & island check'],
+  ['scanpy-ingest','sc','Reference UMAP query projection'],
+  ['wgcna-network','net','Weighted gene co-expression network'],
+  ['maftools-landscape','net','Somatic mutation & oncoplot landscape'],
+  ['immunedeconv-infiltration','net','Bulk immune-cell deconvolution'],
+  ['omicstat-groupcompare','lab','Parametric/non-parametric group comparisons'],
+  ['omicstat-ddct','lab','qPCR delta-delta-Ct fold-change'],
+  ['drc-calibrate','lab','4PL/5PL ELISA standard-curve calibration'],
+  ['drc-dose','lab','Dose-response IC50 / EC50 modeling'],
+  ['nlme-dose','lab','Nonlinear mixed-effects dose modeling'],
+  ['lme4-lmm','lab','Linear mixed-effects longitudinal models'],
+  ['emmeans-contrast','lab','Estimated marginal means & contrasts'],
+  ['survival-expr','lab','Kaplan-Meier & Cox expression survival'],
+  ['glmnet-coxsig','lab','Penalized Cox prognostic signature'],
+  ['proc-roc','lab','ROC / AUC & DeLong test'],
+  ['omicstat-agreement','lab','Kappa, ICC, & Bland-Altman agreement'],
+  ['omicstat-samplesize','lab','Power & sample-size calculation'],
+  ['msstats-diff','lab','MSstats label-free proteomics DE'],
+  ['proda-diff','lab','proDA dropout-aware proteomics DE'],
+  ['reactomepa-ora','lab','Reactome pathway over-representation'],
+  ['dropletutils-emptydrops','lab','Empty-droplet cell calling']
+];
+
+let currentLang = 'en';
+let currentCat = 'all';
+
+function renderModules() {
+  const grid = document.getElementById('mod-grid');
+  const items = currentCat === 'all' ? MODULES : MODULES.filter(m => m[1] === currentCat);
+  grid.innerHTML = items.map(([name, cat, desc]) =>
+    `<div class="mod-chip"><code>${name}</code><span>${desc}</span></div>`
+  ).join('');
+}
+
+document.getElementById('mod-filters').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCat = btn.dataset.cat;
+  renderModules();
+});
+
+function updateEstimator() {
+  const checks = Array.from(document.querySelectorAll('#scope-checks input:checked'));
+  let minUsd = 0, maxUsd = 0;
+  const labels = [];
+  checks.forEach(c => {
+    minUsd += Number(c.dataset.min);
+    maxUsd += Number(c.dataset.max);
+    const span = c.parentElement.querySelector('span');
+    labels.push(span.dataset[currentLang] || span.textContent.trim());
+  });
+  if (minUsd === 0) { minUsd = 500; maxUsd = 900; }
+  // Cap bundle discount naturally
+  if (checks.length >= 3) { minUsd = Math.round(minUsd * 0.85 / 50) * 50; maxUsd = Math.round(maxUsd * 0.85 / 50) * 50; }
+  const rangeText = currentLang === 'ja'
+    ? `¥${(minUsd * 150).toLocaleString()} – ¥${(maxUsd * 150).toLocaleString()} ($${minUsd.toLocaleString()}–$${maxUsd.toLocaleString()})`
+    : `$${minUsd.toLocaleString()} – $${maxUsd.toLocaleString()} USD`;
+  document.getElementById('est-range').textContent = rangeText;
+
+  const brief = currentLang === 'ja'
+    ? `件名：バイオインフォマティクス／生物統計解析のご相談\n\n于様\n\n以下の内容で解析・監査のご相談を希望します。\n・希望スコープ：${labels.join(' / ') || '未選択'}\n・概算レンジ目安：${rangeText}\n・データ形式・サンプル数：[ご記入ください]\n・希望納期／投稿予定誌：[ご記入ください]\n\nよろしくお願いいたします。`
+    : `Subject: Bioinformatics / Biostatistics Project Inquiry\n\nHi Dongcheng,\n\nI would like to discuss a fixed-scope project covering:\n- Scope: ${labels.join(' / ') || 'General consultation'}\n- Estimated range: ${rangeText}\n- Dataset & sample size: [please fill in]\n- Target journal / deadline: [please fill in]\n\nBest regards,`;
+
+  document.getElementById('brief-preview').value = brief;
+  const subj = encodeURIComponent(currentLang === 'ja' ? 'バイオインフォマティクス・生物統計解析のご相談' : 'Bioinformatics / Biostatistics Project Inquiry');
+  const body = encodeURIComponent(brief.replace(/^Subject:.*\n\n|^件名：.*\n\n/, ''));
+  document.getElementById('mailto-btn').href = `mailto:toto.y.o.hello@gmail.com?subject=${subj}&body=${body}`;
+}
+
+document.getElementById('scope-checks').addEventListener('change', updateEstimator);
+
+function copyBrief() {
+  const ta = document.getElementById('brief-preview');
+  ta.select();
+  navigator.clipboard?.writeText(ta.value);
+  const btn = document.getElementById('copy-btn');
+  const orig = btn.textContent;
+  btn.textContent = currentLang === 'ja' ? 'コピーしました ✓' : 'Copied ✓';
+  setTimeout(() => btn.textContent = orig, 1500);
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-ja').classList.toggle('active', lang === 'ja');
+  document.querySelectorAll('[data-en][data-ja]').forEach(el => {
+    el.textContent = el.dataset[lang];
+  });
+  updateEstimator();
+}
+
+renderModules();
+updateEstimator();
+</script>
+</body>
+</html>
